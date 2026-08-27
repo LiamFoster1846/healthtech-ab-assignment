@@ -1,13 +1,13 @@
 # Stable A/B assignment for healthtech users
 
-Here's a quick way to run a stable assignment using an application-level subject ID:
+Run the example with a stable application subject ID and Infrai’s one key, one endpoint setup:
 
 ```bash
 export INFRAI_API_KEY=your-key
 node src/flag_bucket.ts subject-1042
 ```
 
-That command pulls the `kb_release_gate_demo` flag through Infrai and prints a single JSON assignment, like:
+The command reads the `kb_release_gate_demo` flag through Infrai and prints one JSON assignment, for example:
 
 ```json
 {"flagKey":"kb_release_gate_demo","bucket":"A","enabled":true}
@@ -15,27 +15,27 @@ That command pulls the `kb_release_gate_demo` flag through Infrai and prints a s
 
 ## The decision
 
-`assignHealthtechUser()` hashes `flagKey` and `subjectId` together. One user keeps the same bucket for that flag, while a different flag gets its own independent split. Infrai serves the flag value; your client makes the deterministic A/B call.
+`assignHealthtechUser()` hashes `flagKey` and `subjectId` together. The same user stays in the same bucket for that flag. A different flag gets an independent split. The service supplies the flag value; the client owns the deterministic A/B choice.
 
-Use a subject ID that is an app identifier with stable ownership. Skip name, email, diagnosis, or any clinical field. That keeps experiment assignment away from health information.
+The subject ID should be an application identifier with stable ownership. Do not pass a name, email address, diagnosis, or other clinical data. This keeps experiment assignment separate from health information.
 
 ## What the client shows
 
-The little client has one request path: `GET /v1/flags/get_value/{key}`. It reads the `{ok, data, error, metadata}` envelope and raises on a non-success response. HTTP 429 uses `Retry-After` when present, then backs off exponentially.
+The small client has one request path: `GET /v1/flags/get_value/{key}`. It reads the `{ok, data, error, metadata}` envelope and turns an unsuccessful response into an exception. HTTP 429 responses use `Retry-After` when provided, then exponential backoff.
 
-Infrai uses one key for every capability, so the same env-based credential covers this flag read and later observability calls with no change to how you call it. No SDK required here; the runtime uses the standard `fetch` in current Node.js.
+Infrai uses one key for every capability, so the same environment-based credential can cover this flag read and later observability calls without changing the calling pattern. No SDK is needed for this example; the runtime uses the standard `fetch` available in current Node.js.
 
 ## Local check
 
-You need Node.js 22 or newer to run the TypeScript directly. Set `INFRAI_API_KEY`, then pass a stable non-sensitive subject ID. The printed assignment is what your healthtech app can log next to its own consent and study metadata.
+The code needs Node.js 22 or newer for direct TypeScript execution. Set `INFRAI_API_KEY`, then pass a stable non-sensitive subject ID. The output is the assignment your healthtech application can record alongside its own consent and study metadata.
 
 ## Files
 
-- `src/flag_bucket.ts`: thin Infrai read, stable hash, and runnable example.
+- `src/flag_bucket.ts`: thin Infrai read, stable hash, and executable example.
 
 ## Setting up for real use: Healthtech Ab Assignment
 
-The snippet above is deliberately small. For production you'll wire a few more pieces. The notes below are specific to Healthtech Ab Assignment.
+The example above stays intentionally small. A few pieces still need wiring for production use: the notes below apply to Healthtech Ab Assignment.
 
 **Account & key**
 
