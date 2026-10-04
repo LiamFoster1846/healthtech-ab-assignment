@@ -1,6 +1,6 @@
 # Stable A/B assignment for healthtech users
 
-Run the example with a stable application subject ID and Infrai’s one key, one endpoint setup:
+Run the example with a stable application subject ID:
 
 ```bash
 export INFRAI_API_KEY=your-key
@@ -35,7 +35,7 @@ The code needs Node.js 22 or newer for direct TypeScript execution. Set `INFRAI_
 
 ## Setting up for real use: Healthtech Ab Assignment
 
-The example above stays intentionally small. A few pieces still need wiring for production use: the notes below apply to Healthtech Ab Assignment.
+The example above is intentionally minimal. A few things to wire up for real use: The details below apply to Healthtech Ab Assignment.
 
 **Account & key**
 
